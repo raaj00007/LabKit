@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --lk-paper: #F7F7F5;
+    --lk-forest: #1A3C2B;
+    --lk-grid: #3A3A38;
+    --lk-coral: #FF8C69;
+    --lk-mint: #9EFFBF;
+    --lk-gold: #F4D35E;
+  }
+
+  html {
+    font-family: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-counter-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-orbit-20s {
+  animation: orbit-spin 20s linear infinite;
+}
+
+.animate-orbit-counter-20s {
+  animation: orbit-counter-spin 20s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-20s,
+  .animate-orbit-counter-20s {
+    animation: none;
+  }
+}
